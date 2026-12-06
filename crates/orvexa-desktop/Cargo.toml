@@ -1,0 +1,28 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "orvexa-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+orvexa-node.workspace = true
+orvexa-crypto.workspace = true
+orvexa-shielded.workspace = true
+orvexa-update.workspace = true
+tokio.workspace = true
+axum.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+wry = { version = "=0.57.0", default-features = false, features = ["os-webview"] }
+tao = { version = "=0.37.1", default-features = false, features = ["rwh_06"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = { version = "=0.17.1", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_UI_WindowsAndMessaging"] }
